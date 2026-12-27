@@ -172,7 +172,7 @@ export function watch(renderer, small) {
     return {g,halo,screen,far,near,mat,s,fade:0};});
 
   // ---- dial, case, hands
-  const nameTex=b=>{const c=document.createElement('canvas');c.width=2048;c.height=520;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,2048,520);let z=330;do{g.font=`400 ${z}px "Gilda Display"`;z-=3;}while(g.measureText(me.name).width>1960);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';if(b)g.filter=`blur(${b}px)`;g.fillText(me.name,1024,200);g.font='400 58px "Gilda Display"';g.letterSpacing='22px';g.fillText('DHAKA',1035,436);const t=new THREE.CanvasTexture(c);t.anisotropy=8;return t;};
+  const nameTex=b=>{const c=document.createElement('canvas');c.width=2048;c.height=520;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,2048,520);const N=me.name.toUpperCase();let z=330;do{g.letterSpacing=z*.035+'px';g.font=`400 ${z}px "Gilda Display"`;z-=3;}while(g.measureText(N).width>1960);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';if(b)g.filter=`blur(${b}px)`;g.fillText(N,1024+z*.017,215);g.font='400 58px "Gilda Display"';g.letterSpacing='22px';g.fillText('DHAKA',1035,436);const t=new THREE.CanvasTexture(c);t.anisotropy=8;return t;};
   const dialMat=new THREE.ShaderMaterial({uniforms:{...U,uName:{value:nameTex(0)},uSoft:{value:nameTex(5)}},vertexShader:VS,fragmentShader:DIALF});
   const face=new THREE.Group(),shell=new THREE.Group(),hands=new THREE.Group();
   {const s=new THREE.Shape();s.absarc(0,0,R,0,TAU);s.holes.push(circ(1.95,0,-DIAL[1]));face.dial=mesh(ext(s,.12,.03,110),dialMat,face);const q=lathe([[1.80,-.12],[1.84,.12],[1.96,.16],[2.08,.10],[2.10,0]],96);mesh(q,M.rose,face,0,-DIAL[1],.05);
