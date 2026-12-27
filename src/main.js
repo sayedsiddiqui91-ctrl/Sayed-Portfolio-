@@ -53,7 +53,7 @@ async function start(){
 
   const show=(el,o)=>{if(el._o!==o){el._o=o;el.style.opacity=o;el.style.setProperty('--in',1-o);el.classList.toggle('on',o>.02);}};
   let prev=performance.now(),fr=0,sum=0,slow=0;
-  function frame(now){const dt=Math.min(now-prev,100);prev=now;lenis.raf(now);if(D.open)return;const y=lenis.scroll;root.classList.toggle('past',y>(seq.T+.9)*vh);if(y<(seq.T+1.02)*vh)render(clamp(y/vh,0,seq.T),now/1000,dt);
+  function frame(now){const dt=Math.min(now-prev,100);prev=now;lenis.raf(now);if(D.open)return;const y=lenis.scroll;root.classList.toggle('moved',y>.3*vh);root.classList.toggle('past',y>(seq.T+.9)*vh);if(y<(seq.T+1.02)*vh)render(clamp(y/vh,0,seq.T),now/1000,dt);
     fr++;sum+=dt;if(fr===50){if(sum/50>24&&dpr>.75){if(++slow>1){if(dpr>1.01)dpr=Math.max(1,dpr*.8);else if(Lz.dof)Lz.dof=false;else dpr=Math.max(.75,dpr*.85);layout();slow=0;}}else slow=0;fr=sum=0;}}
   function render(t,time,dt=16){
     const f=Math.min(1,dt*.004);sm.x+=(ptr.x-sm.x)*f;sm.y+=(ptr.y-sm.y)*f;
@@ -73,7 +73,7 @@ async function start(){
     show(hero,1-ss(.06,.3,t));show(end,ss(seq.closed+.05,seq.set+.1,t));
     let on=-1;C.forEach((el,j)=>{show(el,ss(at[j]-.24,at[j]+.08,t)*(1-ss(at[j]+DW-.06,at[j]+DW+.22,t)));if(Math.abs(t-at[j]-DW/2)<(DW+TR)/2)on=j;});
     if(root._on!==on){root._on=on;B.forEach((b,j)=>j===on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));}
-    root.classList.toggle('moved',t>.3);root.classList.toggle('bare',t>last+.4||t<.7);
+    root.classList.toggle('bare',t>last+.4||t<.7);
     // focus rides from one project to the next; the light follows it
     let fz2=0;if(!fin){fz2=mix(0,layerZ(0),ss(.3,1.25,t));for(let i=1;i<N;i++)fz2=mix(fz2,layerZ(i),ss(at[i]-TR*.97,at[i]-TR*.42,t));}
     const wide_=ss(seq.swap-.2,seq.swap+.2,t)*(1-ss(seq.closed-.5,seq.set,t));if(fin)Lz.focus.set(Math.hypot(p[0],p[1]-DIAL[1],p[2]-FZ),mix(4,26,wide_),1.5,0);else Lz.focus.set(Math.max(p[2]-fz2,3),mix(2.3,3.2,hz),1.75,0);
