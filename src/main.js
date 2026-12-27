@@ -1,6 +1,6 @@
 import '@fontsource/gilda-display';import '@fontsource-variable/hanken-grotesk';
 import * as THREE from 'three';import Lenis from 'lenis';import {works} from './data.js';
-const $=(s,r=document)=>r.querySelector(s),root=document.documentElement;
+const $=(s,r=document)=>r.querySelector(s),root=document.documentElement;root.dataset.on=1;
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x);},mix=(a,b,t)=>a+(b-a)*t;
 
 // ---- a closer look: the same words and screens as the collection card
@@ -18,6 +18,8 @@ document.addEventListener('click',e=>{const m=e.target.closest('[data-more]');if
     sp.style.strokeDasharray=full?'360 0':`${Math.max((t-f)*30,2)} 360`;sp.style.transform=`rotate(${(full?0:f*30)-90}deg)`;yr.textContent=late?now.getFullYear():d.year;mo.forEach((x,i)=>x.classList.toggle('on',full||(i+1>=f&&i+1<=t)));};
   turn(jobs[0]);const io=new IntersectionObserver(E=>E.forEach(x=>x.isIntersecting&&turn(x.target)),{rootMargin:'-58% 0px -41% 0px'});jobs.forEach(j=>io.observe(j));}
 
+{const im=$('.dial image'),io=new IntersectionObserver(([x])=>{if(x.isIntersecting){im.setAttribute('href',im.dataset.href);io.disconnect();}},{rootMargin:'250% 0px'});io.observe($('.dial'));}
+
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches||new URLSearchParams(location.search).has('list');
 if(!still)start().catch(e=>{console.error(e);root.classList.remove('watch');});
 
@@ -30,7 +32,7 @@ async function start(){
   scene.add(W.back,W.balance,W.face,W.shell,W.hands,W.glass,...W.layers.map(l=>l.g));
 
   // ---- the journey, in screens of scroll
-  const DW=.8,TR=.95,at=works.map((_,i)=>1.55+i*(DW+TR)),last=at.at(-1)+DW,seq={swap:last+.30,open:last+1.05,shut:last+1.45,closed:last+2.75,set:last+3.0,T:last+3.7};
+  const DW=1.05,TR=.95,at=works.map((_,i)=>1.55+i*(DW+TR)),last=at.at(-1)+DW,seq={swap:last+.30,open:last+1.05,shut:last+1.45,closed:last+2.75,set:last+3.0,T:last+3.7};
   const DD=11.5,FZ=layerZ(N-1)-80,GAP=1.75;let vh=1,tall=false,keys=[],table=[],HD=15,FD=27;const STEP=1/64;
   const key=(t,p,l,hold)=>{const d=[l[0]-p[0],l[1]-p[1],l[2]-p[2]];return{t,hold,v:[...p,Math.atan2(-d[0],-d[2]),Math.atan2(d[1],Math.hypot(d[0],d[2]))]};};
   let dpr=Math.min(devicePixelRatio,innerWidth<700?1.8:1.5);
@@ -55,14 +57,17 @@ async function start(){
   $('#caps').innerHTML=works.map((w,i)=>`<section class="cap work ${i%2?'l':'r'}"><h2>${w.name}</h2><p class="kind">${w.kind}</p><p class="line">${w.line}</p><p class="go"><button type="button" data-more="${w.id}">Look closer</button>${w.url?`<a href="${w.url}" target="_blank" rel="noopener">Visit live</a>`:w.links?`<a href="${w.links[0][1]}" target="_blank" rel="noopener">${w.links[0][0]}</a>`:'<span class="soon">Live site: working on it</span>'}</p></section>`).join('');
   const hero=$('.cap.hero'),end=$('.cap.end'),C=[...document.querySelectorAll('.cap.work')];
   const jw=$('#jewels');jw.innerHTML=works.map((w,i)=>`<button type="button" data-go="${at[i]+.3}" aria-label="${w.name}"><span>${w.name}</span></button>`).join('');const B=[...jw.children];
-  lenis=new Lenis({lerp:.062,wheelMultiplier:.85});
+  lenis=new Lenis({lerp:.085,wheelMultiplier:.85});
   const go=y=>lenis.scrollTo(y,{duration:clamp(Math.abs(y-lenis.scroll)/vh*.3,1.4,3.6)});
   document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),o=e.target.closest('[data-to]');if(g){e.preventDefault();go(+g.dataset.go*vh);}else if(o){e.preventDefault();go(Math.min($(o.dataset.to).getBoundingClientRect().top+lenis.scroll,document.body.scrollHeight-innerHeight));}});
   const ptr={x:0,y:0},sm={x:0,y:0};addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){ptr.x=e.clientX/innerWidth*2-1;ptr.y=1-e.clientY/innerHeight*2;}},{passive:true});
 
   const show=(el,o)=>{if(el._o!==o){el._o=o;el.style.opacity=o;el.style.setProperty('--in',1-o);el.classList.toggle('on',o>.02);}};
-  let prev=performance.now(),fr=0,sum=0,slow=0;
-  function frame(now){const dt=Math.min(now-prev,100);prev=now;lenis.raf(now);if(D.open)return;const y=lenis.scroll;root.classList.toggle('moved',y>.3*vh);root.classList.toggle('past',y>(seq.T+.9)*vh);if(y<(seq.T+1.02)*vh)render(clamp(y/vh,0,seq.T),now/1000,dt);
+  let ts=0,ly=0,prev=performance.now(),fr=0,sum=0,slow=0;
+  function frame(now){const dt=Math.min(now-prev,100);prev=now;lenis.raf(now);if(D.open)return;const y=lenis.scroll;root.classList.toggle('moved',y>.3*vh);root.classList.toggle('past',y>(seq.T+.9)*vh);
+    // the camera follows the scroll on a second spring, so a wheel click becomes a glide; real jumps stay jumps
+    const g=clamp(y/vh,0,seq.T);if(Math.abs(y-ly)>.8*vh)ts=g;else{ts+=(g-ts)*(1-Math.exp(-dt/85));if(Math.abs(g-ts)<1e-4)ts=g;}ly=y;
+    if(y<(seq.T+1.02)*vh)render(ts,now/1000,dt);
     fr++;sum+=dt;if(fr===50){if(sum/50>24&&dpr>.75){if(++slow>1){if(dpr>1.01)dpr=Math.max(1,dpr*.8);else if(Lz.dof)Lz.dof=false;else dpr=Math.max(.75,dpr*.85);layout();slow=0;}}else slow=0;fr=sum=0;}}
   function render(t,time,dt=16){
     const f=Math.min(1,dt*.004);sm.x+=(ptr.x-sm.x)*f;sm.y+=(ptr.y-sm.y)*f;

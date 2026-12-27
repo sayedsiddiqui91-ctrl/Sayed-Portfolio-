@@ -1,0 +1,8 @@
+// first visit, real wheel: loading time, bytes, and every frame that came late
+import {chromium} from 'playwright-core';const u=process.argv[2]||'http://localhost:5190/',thr=process.argv[3]==='slow';
+const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']});const p=await(await b.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1.25})).newPage();
+let by=0;const c=await p.context().newCDPSession(p);await c.send('Network.enable');c.on('Network.loadingFinished',e=>by+=e.encodedDataLength);if(thr)await c.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:4e6/8,uploadThroughput:1e6/8});
+const t=Date.now();await p.goto(u,{waitUntil:'commit'});await p.waitForFunction(()=>document.documentElement.dataset.ready,null,{timeout:40000});console.log('ready',Date.now()-t,'ms,',(by/1e3|0),'kB so far');
+if(!thr){await p.waitForTimeout(900);await p.evaluate(()=>{window.F=[];let l=performance.now();const f=n=>{F.push([n-l,scrollY/innerHeight]);l=n;requestAnimationFrame(f)};requestAnimationFrame(f)});await p.mouse.move(700,450);const from=+process.argv[4]||0;if(from)await p.evaluate(s=>{document.querySelector('#career').scrollIntoView({behavior:'instant'})},0);const e=Date.now()+(from?14000:34000);while(Date.now()<e){await p.mouse.wheel(0,130);await p.waitForTimeout(95);}
+const F=await p.evaluate(()=>F);const late=F.filter(x=>x[0]>25);console.log('frames',F.length,'late',late.length,'worst',Math.max(...F.map(x=>x[0])).toFixed(0)+'ms','end at',F.at(-1)[1].toFixed(1));console.log(late.map(x=>x[1].toFixed(1)+':'+x[0].toFixed(0)).join(' '));}
+await b.close();

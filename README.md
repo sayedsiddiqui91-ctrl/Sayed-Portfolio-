@@ -11,5 +11,5 @@ Live: https://sayed-siddiqui.pages.dev (main, Cloudflare) and https://sayed-sidd
 - CV: `public/Sayed-Siddiqui-CV.pdf`. Photo: `public/sayed.webp`. Replace the files to update them. `tools/cv.py` is what added the second email.
 - The watch: `src/watch.js`. The scroll journey: `src/main.js`.
 - Plain version without 3D: add `?list` to the address. Visitors with reduced motion get it automatically.
-- Checks (with the dev server running): `node tools/test.mjs ui plain fit perf` and `node tools/cost.mjs`
+- Checks (with the dev server running): `node tools/test.mjs ui plain fit career perf` and `node tools/cost.mjs`. Loading time and late frames: `node tools/smooth.mjs <address> [slow]`
 - Put it online: `npm run build`, then `npx wrangler pages deploy --branch main` (Cloudflare) or `vercel deploy --prod` (Vercel)

@@ -16,8 +16,8 @@ header nav{display:flex;gap:clamp(20px,2.6vw,40px)}header nav a:hover{text-decor
 
 #ride{display:none}
 .watch #ride{display:block;height:var(--ride,400vh)}
-#stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:clip}
-#c{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s ease}[data-ready] #c{opacity:1}
+#stage{background:radial-gradient(circle at 50% 42%,#1c5a45,#0d3126 55%,var(--night));position:sticky;top:0;height:100vh;height:100lvh;overflow:clip}
+#c{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s ease}[data-ready] #c{opacity:1}
 #walk{position:absolute;inset:0 0 auto;height:100svh;pointer-events:none}
 .cap{isolation:isolate;position:absolute;opacity:0;visibility:hidden}.cap.on{visibility:visible}.cap.on a,.cap.on button{pointer-events:auto}
 .cap.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -103,7 +103,7 @@ dialog .close{position:sticky;float:right;top:12px;z-index:2;margin:12px 20px 0 
 #cv span{padding:6px 14px;background:var(--night);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 @media(hover:hover){#cv:hover span{opacity:1;visibility:visible}#cv:hover b{background:radial-gradient(circle at 50% 30%,#2a7a5f,#0f3a2c 70%) content-box,repeating-conic-gradient(from 3deg,#f0c6b1 0 3deg,#7d4f3e 3deg 6deg) border-box}}
 #cv:focus-visible span{opacity:1;visibility:visible}
-@media(max-aspect-ratio:108/100){.watch.moved:not(.past) #cv{transform:translateY(calc(74px - 50svh))}}
+@media(max-aspect-ratio:108/100){.watch.moved:not(.past) #cv{transform:translateY(calc(74px - 50svh))}.watch.moved.bare:not(.past) #cv{transform:translateY(-15svh)}}
 @media(max-width:760px),(max-aspect-ratio:80/100){
   .years{display:block;--d:min(64vw,31svh,calc(50svh - 170px))}.dial{top:0;z-index:2;height:calc(var(--d) + 84px);padding-top:72px;background:linear-gradient(var(--night) 92%,transparent);margin:0 calc(var(--g)*-1)}.dial svg{height:var(--d)}
   .months{display:none}.years li{min-height:0;padding:44px 0}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}

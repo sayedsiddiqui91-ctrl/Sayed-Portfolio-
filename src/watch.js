@@ -191,7 +191,9 @@ export function watch(renderer, small) {
   const back=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:{uRes:U.uRes},depthTest:false,depthWrite:false,vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`uniform vec2 uRes;${COMMON.match(/vec3 bg\(\).*\n/)[0]}void main(){gl_FragColor=vec4(bg(),1.);\n#include <colorspace_fragment>\n}`}));back.frustumCulled=false;back.renderOrder=-1;
 
   const asked=new Set();
-  const load=i=>{if(i<0||i>=works.length||asked.has(i))return;asked.add(i);L.load(`./work/${works[i].id}.webp`,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;renderer.initTexture(t);layers[i].mat.uniforms.uMap.value=t;layers[i].ready=true;});};
+  const load=i=>{if(i<0||i>=works.length||asked.has(i))return;asked.add(i);const u=`./work/${works[i].id}.webp`,use=t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.needsUpdate=true;renderer.initTexture(t);layers[i].mat.uniforms.uMap.value=t;layers[i].ready=true;};
+    // pictures are decoded away from the main thread
+    fetch(u).then(r=>r.blob()).then(b=>createImageBitmap(b,{imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none'})).then(m=>{const t=new THREE.Texture(m);t.flipY=false;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;use(t);}).catch(()=>L.load(u,use));};
   function arrange(tall){layers.forEach((l)=>{const {halo,screen,far,near,s}=l,x=tall?0:s*2.5;const put=(p,a)=>{p.phi=a;const d=RR+TD*.86-p.r;p.o.position.set(d*Math.cos(a),d*Math.sin(a),-1.5);};put(far,tall?Math.PI/2-s*.72:s>0?.74:Math.PI-.74);put(near,tall?Math.PI/2+s*.78:s>0?-.68:Math.PI+.68);
     // the layer opens like a door as you reach it
     l.part=o=>{const a=o*(tall?7.6:6.2),b=o*(tall?6.6:4.6);screen.position.x=tall?0:x+s*a;screen.position.y=tall?a:0;screen.rotation.y=tall?0:-s*(.10+.30*o);screen.rotation.x=tall?.5*o:0;halo.position.x=tall?0:x+s*b;halo.position.y=tall?b:0;halo.position.z=-.95-1.9*o;};l.part(0);});}
