@@ -1,0 +1,9 @@
+// takes the picture of the empty dial used in the career section (dev server must be running)
+import {chromium} from 'playwright-core';import sharp from 'sharp';
+const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1600,height:1600}});await p.goto('http://localhost:5190/');await p.waitForFunction(()=>document.documentElement.dataset.ready);await p.waitForTimeout(1200);
+const url=await p.evaluate(()=>{const S=__s,W=S.W,c=document.querySelector('#c');S.renderer.setAnimationLoop(null);S.renderer.setPixelRatio(1);S.renderer.setSize(1600,1600,false);S.U.uRes.value.set(1600,1600);S.Lz.size(1600,1600);
+ const n=W.face.dial.material.uniforms,k=document.createElement('canvas');k.width=k.height=4;const g=k.getContext('2d');g.fillRect(0,0,4,4);for(const u of ['uName','uSoft']){const t=n[u].value.clone();t.image=k;t.source=new t.source.constructor(k);t.needsUpdate=true;n[u].value=t;}
+ S.draw(S.seq.T,1000);W.hands.visible=false;W.balance.visible=false;const y=W.face.position.y,z=W.face.position.z;S.Lz.shadow(S.scene,[W.back,W.glass,W.face.dial],0,y,z,12,60);S.cam.fov=12;S.cam.aspect=1;S.cam.position.set(0,y,z+88);S.cam.rotation.set(0,0,0);S.cam.updateProjectionMatrix();S.cam.updateMatrixWorld();S.Lz.focus.set(88,40,0,0);S.Lz.render(S.scene,S.cam,1);return c.toDataURL('image/png');});
+const raw=Buffer.from(url.split(',')[1],'base64');await sharp(raw).toFile('shots/dial-raw.png');
+const R=+process.argv[2]||0;if(R){const m=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600"><circle cx="800" cy="800" r="${R}" fill="#fff"/></svg>`);const cut=await sharp(raw).ensureAlpha().composite([{input:m,blend:'dest-in'}]).png().toBuffer();await sharp(cut).extract({left:800-R,top:800-R,width:2*R,height:2*R}).resize(1100,1100).webp({quality:88}).toFile('public/dial.webp');}
+await b.close();

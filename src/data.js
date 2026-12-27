@@ -25,3 +25,19 @@ export const works = [
   { id:'quote', name:'Small Tools', kind:'Made for myself', n:1, line:'Little things I made because I needed them.', more:['Quote Studio: branded quotes and invoices in minutes.','Mess Meal Manager: meals, bazar costs and who owes whom.','Invoice reader: pulls data from supplier invoices and never guesses a number.'], url:'https://quote-maker-eta.vercel.app', links:[['Mess Meal Manager','https://meal-system-ashy.vercel.app']] },
   { id:'btd', name:'Break the Default', kind:'My studio', n:3, line:'The studio behind the work.', more:['Websites, online stores and custom software.'], url:'https://break-the-default.vercel.app' },
 ];
+
+// The day job, newest first, all from the CV. from/to are months (1-12) and turn the hands of the dial.
+// to:'now' follows the calendar. No months: the ring closes. year: when it began, shown in the small window. project: id of a work above, and what the two share.
+export const career = [
+  { role:'Accounts Executive', where:'SMAC Advisory', when:'January 2026 to now', year:'2026', from:1, to:'now', line:'I handle financial operations for an agribusiness client in Australia and the USA: invoices, reconciliations, month-end reports and audit files.', project:'quote', built:'An invoice reader that never guesses a number' },
+  { role:'Client and Vendor Management Associate', where:'Wilbur, USA clients', when:'August to December 2025', year:'2025', from:8, to:12, line:'Mortgage files used to take 4 to 5 days. Better coordination brought that down to about 2. I also helped close 3 property deals.', project:'souvlaki', built:'Souvlaki GR, where a whole crew sees its jobs and shifts' },
+  { role:'Audit intern', where:'KPMG in Bangladesh', when:'July to September 2025', year:'2025', from:7, to:9, line:'Vouching, working papers, financial statements and internal controls, in the field with audit teams.', project:'gradebook', built:'GradeBook, which explains every result rule by rule' },
+  { role:'Founder', where:'No Signature, online clothing', when:'2020 to 2022', year:'2020', line:'My own shop, from sourcing and supplier deals to pricing and finding customers.', project:'aucto', built:'AUCTO, a store where the clothes hang on a moving rail' },
+  { role:'BBA in Finance', where:'North South University, Dhaka', when:'2019 to 2025', year:'2019', line:'ACCA part-qualified, with 3 of 13 papers done. I also built optimised share portfolios with the Black-Litterman model.', project:'oven', built:'OvenKhata, with cash close, dues and monthly profit' },
+];
+export const skills = [
+  ['Finance', ['Accounts payable','Reconciliation','Month-end reporting','Audit support','Financial analysis']],
+  ['Tools', ['Excel, PowerPoint and Word','Dashboards','Famous ERP','Jira','Arrive loan platform']],
+  ['AI and automation', ['Claude and ChatGPT','Higgsfield AI','Google DeepMind','Grok bot automation','Prompt engineering']],
+  ['With people', ['Stakeholder coordination','Process improvement','Project tracking','English, fluent','Bangla, native']],
+];

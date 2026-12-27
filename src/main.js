@@ -8,6 +8,15 @@ let lenis=null;const D=$('#detail');
 function detail(id){const a=$('#w-'+id);$('.in',D).innerHTML=`<div class="shot" tabindex="0" role="region" aria-label="Screens">${$('.shot',a).innerHTML.replace('loading="lazy"','')}</div><div class="txt"><h2>${$('h3',a).textContent}</h2><p class="kind">${$('.kind',a).innerHTML}</p>${$('.more',a).innerHTML}</div>`;D.setAttribute('aria-label',$('h3',a).textContent);D.showModal();D.scrollTop=0;lenis?.stop();}
 D.addEventListener('close',()=>lenis?.start());D.addEventListener('click',e=>{if(e.target===D||e.target.closest('.close'))D.close();});D.setAttribute('data-lenis-prevent','');
 document.querySelectorAll('#collection article').forEach(a=>{const b=document.createElement('button');b.type='button';b.innerHTML=$('h3',a).innerHTML;$('h3',a).replaceChildren(b);b.onclick=()=>detail(a.id.slice(2));});
+document.addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m)detail(m.dataset.more);});
+
+// ---- the career dial: short hand on the first month of a job, long hand on the last
+{const jobs=[...document.querySelectorAll('.years li')],h=$('.hand.h'),m=$('.hand.m'),sp=$('.span'),yr=$('.year'),mo=[...document.querySelectorAll('.months text')],A=[0,0],now=new Date();
+  const near=(a,b)=>b+Math.round((a-b)/360)*360;
+  const turn=li=>{jobs.forEach(j=>j.classList.toggle('on',j===li));const d=li.dataset,open=d.last==='now',late=open&&now.getFullYear()>+d.year;let f=+d.first||12,t=open?(late?12:now.getMonth()+1):+d.last||12;const full=!d.first||late;if(late)f=12;
+    A[0]=near(A[0],f*30);A[1]=near(A[1],t*30);h.style.transform=`rotate(${A[0]}deg)`;m.style.transform=`rotate(${A[1]}deg)`;
+    sp.style.strokeDasharray=full?'360 0':`${Math.max((t-f)*30,2)} 360`;sp.style.transform=`rotate(${(full?0:f*30)-90}deg)`;yr.textContent=late?now.getFullYear():d.year;mo.forEach((x,i)=>x.classList.toggle('on',full||(i+1>=f&&i+1<=t)));};
+  turn(jobs[0]);const io=new IntersectionObserver(E=>E.forEach(x=>x.isIntersecting&&turn(x.target)),{rootMargin:'-58% 0px -41% 0px'});jobs.forEach(j=>io.observe(j));}
 
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches||new URLSearchParams(location.search).has('list');
 if(!still)start().catch(e=>{console.error(e);root.classList.remove('watch');});
@@ -48,7 +57,7 @@ async function start(){
   const jw=$('#jewels');jw.innerHTML=works.map((w,i)=>`<button type="button" data-go="${at[i]+.3}" aria-label="${w.name}"><span>${w.name}</span></button>`).join('');const B=[...jw.children];
   lenis=new Lenis({lerp:.062,wheelMultiplier:.85});
   const go=y=>lenis.scrollTo(y,{duration:clamp(Math.abs(y-lenis.scroll)/vh*.3,1.4,3.6)});
-  document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),m=e.target.closest('[data-more]'),o=e.target.closest('[data-to]');if(g){e.preventDefault();go(+g.dataset.go*vh);}else if(o){e.preventDefault();go(Math.min($(o.dataset.to).getBoundingClientRect().top+lenis.scroll,document.body.scrollHeight-innerHeight));}else if(m)detail(m.dataset.more);});
+  document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),o=e.target.closest('[data-to]');if(g){e.preventDefault();go(+g.dataset.go*vh);}else if(o){e.preventDefault();go(Math.min($(o.dataset.to).getBoundingClientRect().top+lenis.scroll,document.body.scrollHeight-innerHeight));}});
   const ptr={x:0,y:0},sm={x:0,y:0};addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){ptr.x=e.clientX/innerWidth*2-1;ptr.y=1-e.clientY/innerHeight*2;}},{passive:true});
 
   const show=(el,o)=>{if(el._o!==o){el._o=o;el.style.opacity=o;el.style.setProperty('--in',1-o);el.classList.toggle('on',o>.02);}};
@@ -82,6 +91,6 @@ async function start(){
   }
   const Z0=()=>layerZ(0);
   layout();addEventListener('resize',layout);W.load(0);renderer.setRenderTarget(Lz.main);await renderer.compileAsync(scene,cam);render(0,0);renderer.setAnimationLoop(frame);
-  if(import.meta.env.DEV)window.__s={draw:(t,ms)=>render(t,ms/1000),seq,at,lenis,renderer,Lz,vh:()=>vh};
+  if(import.meta.env.DEV)window.__s={W,scene,cam,U,draw:(t,ms)=>render(t,ms/1000),seq,at,lenis,renderer,Lz,vh:()=>vh};
   root.dataset.ready='1';
 }
