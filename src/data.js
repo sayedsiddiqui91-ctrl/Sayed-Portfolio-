@@ -6,7 +6,7 @@ export const me = {
   cv: './Sayed-Siddiqui-CV.pdf', // the file is in public/
   whatsapp: '8801748770090', // <- your number with country code, digits only, e.g. 8801XXXXXXXXX. The link appears once this is filled.
 };
-// n: how many screens are stacked in public/work/<id>.webp
+// n: how many screens are stacked in public/projects/<id>.webp
 export const works = [
   { id:'revlon', name:'Revlon', kind:'Menswear house, Chattogram', n:3, line:'A luggage tag flies the originals home.', more:['A family business since 1978, selling original international brands.','The page is a journey: London, Milan, Paris, New York, then Chattogram.'], url:'https://revlon.vercel.app' },
   { id:'crystal', name:'Crystal Cup', kind:'Dessert bar', n:3, line:'Scrolling fills the glass, layer by layer.', more:['Menus for each branch, cart, checkout and live order tracking, in English and Bangla.','A full counter system behind it: billing, kitchen tickets, cash close and reports.','The counter keeps selling when the internet drops.'], url:'https://crystal-cup.vercel.app' },
