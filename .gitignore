@@ -1,0 +1,16 @@
+node_modules
+dist
+captures
+shots
+archive
+docs
+BRIEF.md
+.claude
+.vercel
+.wrangler
+.env*
+tools/apps.mjs
+tools/capture.mjs
+tools/static.mjs
+tools/images.mjs
+tools/_*
