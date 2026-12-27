@@ -2,7 +2,7 @@
 
 You scroll through the inside of a fine watch. Each of its sixteen layers carries one project. At the end every part closes into a finished watch that shows the visitor's real time.
 
-Live: https://sayed-siddiqui.ovenkhata.workers.dev (main, Cloudflare) and https://sayed-siddiqui.vercel.app (backup, Vercel)
+Live: https://sayed-siddiqui.pages.dev (main, Cloudflare) and https://sayed-siddiqui.vercel.app (backup, Vercel)
 
 - Run it: `npm install`, then `npm run dev` and open http://localhost:5190
 - Build it: `npm run build` (the finished site is in `dist/`, ready for any static host)
@@ -11,4 +11,4 @@ Live: https://sayed-siddiqui.ovenkhata.workers.dev (main, Cloudflare) and https:
 - The watch: `src/watch.js`. The scroll journey: `src/main.js`.
 - Plain version without 3D: add `?list` to the address. Visitors with reduced motion get it automatically.
 - Checks (with the dev server running): `node tools/test.mjs ui plain fit perf` and `node tools/cost.mjs`
-- Put it online: `npm run build`, then `npx wrangler deploy` (Cloudflare) or `vercel deploy --prod` (Vercel)
+- Put it online: `npm run build`, then `npx wrangler pages deploy --branch main` (Cloudflare) or `vercel deploy --prod` (Vercel)
