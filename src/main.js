@@ -76,7 +76,7 @@ async function start(){
     U.uT.value=time;U.uLt.value.set(sm.x*.32+Math.sin(time*.23)*.05,sm.y*.22+Math.cos(time*.19)*.04);
     const hz=1-ss(.5,1.1,t),fz=ss(seq.swap-.02,seq.swap+.42,t);U.uFog.value.set(mix(mix(13,20,hz),70,fz),mix(mix(31,46,hz),170,fz));
     W.run(time,t*1.5);W.clock(ss(seq.closed-.45,seq.set+.05,t),time);
-    // sixteen layers: in place along the way, then stacked and closed
+    // the layers: in place along the way, then stacked and closed
     W.layers.forEach((l,i)=>{if(!fin){const z=layerZ(i),d=p[2]-z;l.g.visible=d>-1.5&&d<U.uFog.value.y+1;l.g.position.set(0,0,z);l.g.scale.setScalar(1);const o=ss(26.5,18,d);l.screen.visible=o>.01;l.screen.scale.setScalar(Math.max(o,.01));l.part(ss(10.4,3.2,d));}
       else{const e=ss(.02*(N-1-i),.55+.02*(N-1-i),shut),z=FZ-1.0+mix((N/2-i)*GAP-2,(N/2-i)*.05-.55,e);l.g.visible=shut<.995;l.g.position.set(0,DIAL[1],z);l.g.scale.setScalar(.72);l.screen.visible=false;l.part(0);}});
     const a=ss(.35,.8,shut),fc=fin?FZ+mix(17,0,a):0,sh=fin?FZ+mix(-19,0,ss(0,.6,shut)):0,hn=ss(.6,1,shut);

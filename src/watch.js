@@ -161,7 +161,7 @@ export function watch(renderer, small) {
   {const s=new THREE.Shape();s.moveTo(.30,.16);s.absarc(0,0,.34,.5,Math.PI+.62,false);s.bezierCurveTo(.1,-.55,.50,-1.2,.62,-2.05);s.lineTo(1.85,-2.05);s.bezierCurveTo(1.45,-1.4,.95,-.5,.30,.16);s.holes.push(circ(.20));const c=mesh(ext(s,.12,.04),M.steelG,balance,0,0,.42);jewel(balance,.30,0,0,.44);screw(balance,.38,1.06,-1.42,.50,.9);c.renderOrder=1;}
   {const s=new THREE.Shape();s.absarc(0,0,2.9,0,TAU);const H=[[-1.1,1.05,.34],[1.25,.85,.24]];H.forEach(([x,y,r])=>s.holes.push(circ(r*.74,x,y)));mesh(ext(s,.12,.03),M.steelP,balance,0,0,-.62);H.forEach(([x,y,r])=>jewel(balance,r,x,y,-.62));}
 
-  // ---- sixteen layers, each carrying one project
+  // ---- the layers, each carrying one project
   const L=new THREE.TextureLoader(),blank=new THREE.DataTexture(new Uint8Array([6,16,13,255]),1,1);blank.needsUpdate=true;
   const rr=(w,h,r,C=THREE.Shape)=>{const s=new C();s.moveTo(-w+r,-h);s.lineTo(w-r,-h);s.absarc(w-r,-h+r,r,-Math.PI/2,0);s.lineTo(w,h-r);s.absarc(w-r,h-r,r,0,Math.PI/2);s.lineTo(-w+r,h);s.absarc(-w+r,h-r,r,Math.PI/2,Math.PI);s.lineTo(-w,-h+r);s.absarc(-w+r,-h+r,r,Math.PI,Math.PI*1.5);return s;};
   const fs=rr(PW/2+.17,PH/2+.17,.2);fs.holes.push(rr(PW/2,PH/2,.05,THREE.Path));const gF=ext(fs,.22,.07,8),gP=new THREE.PlaneGeometry(PW,PH);

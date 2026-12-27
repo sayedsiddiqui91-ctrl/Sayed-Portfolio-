@@ -1,6 +1,6 @@
 # Calibre 16: Sayed Siddiqui's portfolio
 
-You scroll through the inside of a fine watch. Each of its sixteen layers carries one project. At the end every part closes into a finished watch that shows the visitor's real time.
+You scroll through the inside of a fine watch. Each layer carries one project. At the end every part closes into a finished watch that shows the visitor's real time.
 
 Live: https://sayed-siddiqui.pages.dev (main, Cloudflare) and https://sayed-siddiqui.vercel.app (backup, Vercel)
 
